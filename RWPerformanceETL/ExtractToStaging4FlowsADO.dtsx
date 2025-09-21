@@ -1,0 +1,2229 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="2/2/2024 3:00:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="L1_GP"
+  DTS:CreatorName="L1_GP\Peter"
+  DTS:DTSID="{2A74CD41-5880-4AE0-A268-59824556E839}"
+  DTS:EnableConfig="True"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
+  DTS:LocaleID="8192"
+  DTS:ObjectName="ExtractToStaging4FlowsADO"
+  DTS:PackageType="5"
+  DTS:VersionBuild="156"
+  DTS:VersionGUID="{5577BB5A-4FF4-4C4F-8F0C-47EF87292EA2}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM - Configuration]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A6B29436-B5CD-4A0D-8BCA-9523EAEB5ED0}"
+      DTS:ObjectName="CM - Configuration">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\PETERDBINSTANCE;Initial Catalog=Configuration;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{A6B29436-B5CD-4A0D-8BCA-9523EAEB5ED0}Localhost\TestPeter.Configuration;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM - Database]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+      DTS:ObjectName="CM - Database">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[User::ServerName]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost\PETERDBINSTANCE;Initial Catalog=RWPerformanceDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Extract-{D237012B-8DD6-4362-93B8-6FB62F6A1F89}localhost\TESTPETER.RWPerformanceDBSingleFile;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_CM - Performance]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{42A1685F-1B7F-4759-9B0B-2679E688D28E}"
+      DTS:ObjectName="FF_CM - Performance">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::PerformanceOutputFilename]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="8192"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Testfiles\Performance.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BufferSize"
+              DTS:DTSID="{FA5C3F90-7960-4053-989E-9A8DD5859A05}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="event"
+              DTS:DTSID="{C4165BC9-B747-49F1-A575-7DEF3BCEC095}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source"
+              DTS:DTSID="{023936F0-C9C8-4288-AA23-07BF30F8B1B9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="StartTime"
+              DTS:DTSID="{81FC3EC6-582A-4D3B-AE80-9B056A3592AF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Iteration"
+              DTS:DTSID="{72C087A9-76B8-47BF-8230-82EEFBB838F6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FinishTime"
+              DTS:DTSID="{3006F5E5-C59D-45CD-8FE3-F7FF271FC2AD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Throughputtime"
+              DTS:DTSID="{06A5D02B-2962-4EFD-8170-1BB2BCC21DC2}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_CM - Source]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{0DACAE3F-9A95-45BB-9E08-F4292C0CF3E1}"
+      DTS:ObjectName="FF_CM - Source">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[User::SourceFilename]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="8192"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Testfiles\Test.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 0"
+              DTS:DTSID="{D4CE2C06-59E8-4CB9-BA80-8FAF37373F35}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 1"
+              DTS:DTSID="{E90B7165-A8B8-48FA-B5F8-B55A6FD1B166}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 2"
+              DTS:DTSID="{C945FDCC-DE61-4ADF-BAB7-76D0CF26D9EE}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 3"
+              DTS:DTSID="{27B4A2B3-694E-4C5A-A673-55E0D42EBA2C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="500"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Column 4"
+              DTS:DTSID="{E9AADA24-04C4-44F2-94DA-4FE05A7A488C}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost\peterdbinstance]"
+      DTS:CreationName="ADO.NET:Microsoft.Data.SqlClient.SqlConnection, Microsoft.Data.SqlClient, Version=5.0.0.0, Culture=neutral, PublicKeyToken=23ec7fc2d6eaa4a5"
+      DTS:DTSID="{B53C529A-9AAB-49B5-8D39-AAABEF6A682C}"
+      DTS:ObjectName="localhost\peterdbinstance">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=localhost\peterdbinstance;Initial Catalog=RWPerformanceDB;Integrated Security=True;Encrypt=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Configurations>
+    <DTS:Configuration
+      DTS:ConfigurationString="C:\Users\Peter\source\repos\SQLRWPerformance\RWPerformanceETL\Config.dtsConfig"
+      DTS:ConfigurationType="1"
+      DTS:CreationName=""
+      DTS:DTSID="{A3CDF4E9-C603-46C0-BE6D-F13A61FCA059}"
+      DTS:ObjectName="Configuration" />
+  </DTS:Configurations>
+  <DTS:LogProviders>
+    <DTS:LogProvider
+      DTS:ConfigString="CM - Database"
+      DTS:CreationName="Microsoft.LogProviderSQLServer"
+      DTS:Description="Writes log entries for events to a SQL Server database"
+      DTS:DTSID="{C1604DCA-F1EE-4213-8407-FD7ED099265C}"
+      DTS:ObjectName="SSIS log provider for SQL Server">
+      <DTS:ObjectData>
+        <InnerObject />
+      </DTS:ObjectData>
+    </DTS:LogProvider>
+  </DTS:LogProviders>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E4A7D060-A595-408F-AE9C-C98D69C3E270}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="BufferSize">
+      <DTS:VariableValue
+        DTS:DataType="3">100000</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E5A129F7-C159-4589-A29B-D019FE6A161C}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="BufferSizes">
+      <DTS:VariableValue
+        DTS:DataSubType="ManagedSerializable"
+        DTS:DataType="13">
+        <SOAP-ENV:Envelope xmlns:clr="http://schemas.microsoft.com/soap/encoding/clr/1.0" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+          <SOAP-ENV:Body>
+            <xsd:anyType
+              id="ref-1"></xsd:anyType>
+          </SOAP-ENV:Body>
+        </SOAP-ENV:Envelope>
+      </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{446F516F-B766-4167-94FE-108571F60AEC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Folder">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Testfiles</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{11E1C854-F508-4E85-9F42-9889371E8D6E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Monitoring_Enabled">
+      <DTS:VariableValue
+        DTS:DataType="11">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99F37131-F431-4E07-9401-19A6420FB620}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;C:\\Testfiles\\EE_WaitStats_&quot; +  (DT_WSTR, 15) @[User::BufferSize]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="Monitoring_File_Name">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Testfiles\EE_WaitStats_100000</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EE5121D9-E5D7-4773-9CF1-CFF33F14AF8D}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Number_Of_Iterations">
+      <DTS:VariableValue
+        DTS:DataType="3">10</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8D031AF4-A15F-4212-B7FB-E00AFF5C1DA1}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::Folder] + &quot;\\Performance.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="PerformanceOutputFilename">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Testfiles\Performance.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{95E753C8-6E35-43E4-A428-4F8CDA14302E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Row_Count">
+      <DTS:VariableValue
+        DTS:DataType="20">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A51C8CBA-7302-42E8-9D77-AD3CE369961F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ServerName">
+      <DTS:VariableValue
+        DTS:DataType="8">localhost\PETERDBINSTANCE</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6417CC50-379F-404A-822E-DCCD6CE99EAD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Session_ID">
+      <DTS:VariableValue
+        DTS:DataType="2">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E81BB8AB-6904-4AD4-928E-382400ACC018}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::Folder] + &quot;\\Test.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SourceFilename">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Testfiles\Test.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3AA8D10F-9CFC-4A5C-9B31-34AE010BF28A}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Create_IX_Staging">
+      <DTS:VariableValue
+        DTS:DataType="8">CREATE UNIQUE CLUSTERED INDEX IX_STAGING ON [dbo].[Staging] ([Id] ASC) ON [FileGroupStaging]</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DC530F81-17E5-488B-95C8-B8D1445A0730}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;CREATE EVENT SESSION MonitorWaits ON SERVER ADD EVENT sqlos.wait_info (WHERE sqlserver.session_id = &quot; + (DT_WSTR, 2) @Session_ID + &quot;)  ADD TARGET package0.asynchronous_file_target (SET FILENAME = N'&quot; + @Monitoring_File_Name + &quot;.xel', METADATAFILE = N'&quot; + @Monitoring_File_Name + &quot;.xem')&#xA;&#x9; WITH (max_dispatch_latency = 1 seconds);&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Create_Monitoring_Session">
+      <DTS:VariableValue
+        DTS:DataType="8">CREATE EVENT SESSION MonitorWaits ON SERVER ADD EVENT sqlos.wait_info (WHERE sqlserver.session_id = 0)  ADD TARGET package0.asynchronous_file_target (SET FILENAME = N'C:\Testfiles\EE_WaitStats_100000.xel', METADATAFILE = N'C:\Testfiles\EE_WaitStats_100000.xem')
+	 WITH (max_dispatch_latency = 1 seconds);</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{8DA4B094-94C9-4AE8-B823-0030ACD7A8D4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Drop_IX_Staging">
+      <DTS:VariableValue
+        DTS:DataType="8">DROP INDEX IF EXISTS IX_STAGING ON [dbo].[Staging]</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EB5B97D9-4ED9-47E1-BD3C-78BE7F7341F6}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Drop_Monitoring_Session">
+      <DTS:VariableValue
+        DTS:DataType="8">IF EXISTS (SELECT * FROM sys.server_event_sessions WHERE name = 'MonitorWaits')     DROP EVENT SESSION MonitorWaits ON SERVER </DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0CDA0052-96CF-4C0C-B684-751926C762B8}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Get_BufferSizes">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT [BufferSize] FROM [BufferSizes] ORDER BY [BufferSize] ASC</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9AFB13AD-B09B-490A-A233-24DBE8646D7F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Get_Iterations">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT CONVERT(INT, [Value]) AS [Value] FROM [Configuration].[dbo].[Configuration] C WHERE C.Parameter = 'NumberOfIterations'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A5647483-8628-4EE2-95BE-C0B4C19D4AC5}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Get_Monitoring_Bit">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT C.[Value]  FROM Configuration C WHERE C.[Parameter] = 'MonitorSession'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A06F6072-5653-437E-A2A3-6C47F683087C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Get_Performance">
+      <DTS:VariableValue
+        DTS:DataType="8">WITH Events AS ( 	SELECT  		L.[event] 		, L.[source] 		, L.[starttime] 		, ROW_NUMBER() OVER (PARTITION BY L.[event], L.[source] ORDER BY L.[starttime] ASC) AS Iteration 	FROM [dbo].[sysssislog] L )  , Iterations AS ( 	SELECT 		B.[BufferSize] 		, ROW_NUMBER() OVER (ORDER BY B.[BufferSize] ASC) AS IterationNumber 	FROM [Configuration].[dbo].[BufferSizes] B )  SELECT  	I.BufferSize 	, EStart.[event] 	, EStart.[source] 	, EStart.[starttime] AS StartTime 	, EStart.[Iteration] 	, EFinish.[starttime] AS FinishTime 	, DATEDIFF(SECOND, EStart.[starttime], EFinish.[starttime]) AS Throughputtime FROM Events EStart INNER JOIN Events [EFinish] 	ON EStart.[Iteration] = EFinish.[Iteration] 	AND EStart.[source] = EFinish.[source] INNER JOIN Iterations I 	ON I.IterationNumber = (EStart.Iteration + 1) / (SELECT CONVERT(INT, [Value]) AS [Value] FROM [Configuration].[dbo].[Configuration] C WHERE C.Parameter = 'NumberOfIterations') WHERE EStart.[event] = 'OnPreExecute' AND EFinish.[event] = 'OnPostExecute'</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{78053303-81FC-4EA0-B3E8-B31B5C5FEF5C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Get_Session_ID">
+      <DTS:VariableValue
+        DTS:DataType="8">SELECT @@SPID</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F6572706-EE8D-4064-8DF3-72C22C8BC8AB}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[User::Monitoring_Enabled]  ? @[User::SQL_Load_With_Monitoring]  :  @[User::SQL_Load_Without_Monitoring]"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Load">
+      <DTS:VariableValue
+        DTS:DataType="8">INSERT INTO [dbo].[Store] WITH (TABLOCK)     	SELECT  [Id],   [TextColumn1],  [TextColumn2],  [TextColumn3],  [TextColumn4]    	FROM [dbo].[Staging]</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7CAEF212-30C8-41C8-97F0-C819C4A4DF84}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Load_Without_Monitoring">
+      <DTS:VariableValue
+        DTS:DataType="8">INSERT INTO [dbo].[Store] WITH (TABLOCK)     	SELECT  [Id],   [TextColumn1],  [TextColumn2],  [TextColumn3],  [TextColumn4]    	FROM [dbo].[Staging]</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{76DA8677-F1DD-424C-BC6A-950793CD8EF9}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Load_With_Monitoring">
+      <DTS:VariableValue
+        DTS:DataType="8">INSERT INTO [dbo].[Store] WITH (TABLOCK)     	SELECT  [Id],   [TextColumn1],  [TextColumn2],  [TextColumn3],  [TextColumn4]    	FROM [dbo].[Staging]     ALTER EVENT SESSION MonitorWaits ON SERVER STATE = STOP</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{04484970-4EB3-476B-8490-E2CE72E7C54F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Start_Monitoring">
+      <DTS:VariableValue
+        DTS:DataType="8">ALTER EVENT SESSION MonitorWaits ON SERVER STATE = START; GO</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{23679BEB-2BBE-4BEC-B8CF-5194669F9ADB}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Truncate">
+      <DTS:VariableValue
+        DTS:DataType="8">TRUNCATE TABLE [dbo].[Staging] TRUNCATE TABLE [dbo].[Store]</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{54071318-B05A-44AB-A01E-099CBEE90904}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="SQL_Truncate_SSYSLOG">
+      <DTS:VariableValue
+        DTS:DataType="8">TRUNCATE TABLE [dbo].[sysssislog]</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:LoggingOptions
+    DTS:FilterKind="0"
+    DTS:LoggingMode="1">
+    <DTS:Property
+      DTS:DataType="8"
+      DTS:Name="EventFilter">3,7,OnError,13,OnPostExecute,12,OnPreExecute</DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnError"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPostExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:Property
+      DTS:EventName="OnPreExecute"
+      DTS:Name="ColumnFilter">
+      <DTS:Property
+        DTS:Name="Computer">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="Operator">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceName">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="SourceID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="ExecutionID">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="MessageText">-1</DTS:Property>
+      <DTS:Property
+        DTS:Name="DataBytes">-1</DTS:Property>
+    </DTS:Property>
+    <DTS:SelectedLogProviders>
+      <DTS:SelectedLogProvider
+        DTS:InstanceID="{C1604DCA-F1EE-4213-8407-FD7ED099265C}" />
+    </DTS:SelectedLogProviders>
+  </DTS:LoggingOptions>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Export Performance"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{0CD1EEC3-E036-4878-A7F5-2719946FE142}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Export Performance"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferMaxRows="100000"
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Export Performance\FFD - Performance"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="8192"
+              name="FFD - Performance"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Export Performance\FFD - Performance.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF_CM - Performance]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF_CM - Performance]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[BufferSize]"
+                      cachedDataType="i4"
+                      cachedName="BufferSize"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[BufferSize]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[BufferSize]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[event]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="event"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[event]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[event]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[source]"
+                      cachedDataType="wstr"
+                      cachedLength="1024"
+                      cachedName="source"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[source]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[source]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[StartTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="StartTime"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[StartTime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[StartTime]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[Iteration]"
+                      cachedDataType="i8"
+                      cachedName="Iteration"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[Iteration]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Iteration]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[FinishTime]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="FinishTime"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[FinishTime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[FinishTime]" />
+                    <inputColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].Columns[Throughputtime]"
+                      cachedDataType="i4"
+                      cachedName="Throughputtime"
+                      externalMetadataColumnId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[Throughputtime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Throughputtime]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[BufferSize]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="BufferSize" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[event]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="event" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[source]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[StartTime]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="StartTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[Iteration]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Iteration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[FinishTime]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="FinishTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input].ExternalColumns[Throughputtime]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Throughputtime" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SQL SRC - SSYSLog Performance"
+              usesDispositions="true"
+              validateExternalMetadata="False"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::SQL_Get_Performance</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM - Database]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM - Database]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[BufferSize]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[BufferSize]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[BufferSize]"
+                      name="BufferSize"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[event]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[event]"
+                      length="128"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[event]"
+                      name="event"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                      length="1024"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[source]"
+                      name="source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[StartTime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[StartTime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[StartTime]"
+                      name="StartTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Iteration]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[Iteration]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Iteration]"
+                      name="Iteration"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[FinishTime]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[FinishTime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[FinishTime]"
+                      name="FinishTime"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Throughputtime]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[Throughputtime]"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].Columns[Throughputtime]"
+                      name="Throughputtime"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[BufferSize]"
+                      dataType="i4"
+                      name="BufferSize" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[event]"
+                      dataType="wstr"
+                      length="128"
+                      name="event" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[source]"
+                      dataType="wstr"
+                      length="1024"
+                      name="source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[StartTime]"
+                      dataType="dbTimeStamp"
+                      name="StartTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[Iteration]"
+                      dataType="i8"
+                      name="Iteration" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[FinishTime]"
+                      dataType="dbTimeStamp"
+                      name="FinishTime" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output].ExternalColumns[Throughputtime]"
+                      dataType="i4"
+                      name="Throughputtime" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[BufferSize]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[BufferSize]"
+                      name="BufferSize" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[event]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[event]"
+                      name="event" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[source]"
+                      dataType="wstr"
+                      length="1024"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[source]"
+                      name="source" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[StartTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[StartTime]"
+                      name="StartTime" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[Iteration]"
+                      dataType="i8"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[Iteration]"
+                      name="Iteration" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[FinishTime]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[FinishTime]"
+                      name="FinishTime" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[Throughputtime]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[Throughputtime]"
+                      name="Throughputtime" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Export Performance.Paths[OLE DB Source Output]"
+              endId="Package\DFT - Export Performance\FFD - Performance.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\FELC - Iterate buffersizes"
+      DTS:CreationName="STOCK:FOREACHLOOP"
+      DTS:Description="Foreach Loop Container"
+      DTS:DTSID="{5AA451D2-7B6B-44E5-AEB0-DBDFD1AA54B2}"
+      DTS:ExecutableType="STOCK:FOREACHLOOP"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FELC - Iterate buffersizes">
+      <DTS:ForEachEnumerator
+        DTS:CreationName="Microsoft.ForEachADOEnumerator"
+        DTS:DTSID="{A1AAE223-5DCE-43CB-B4E6-ADB740763D2B}"
+        DTS:ObjectName="{A1AAE223-5DCE-43CB-B4E6-ADB740763D2B}">
+        <DTS:ObjectData>
+          <FEEADO
+            EnumType="EnumerateRowsInFirstTable"
+            VarName="User::BufferSizes" />
+        </DTS:ObjectData>
+      </DTS:ForEachEnumerator>
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations"
+          DTS:AssignExpression="@[User::Number_Of_Iterations] = @[User::Number_Of_Iterations] - 1"
+          DTS:CreationName="STOCK:FORLOOP"
+          DTS:Description="For Loop Container"
+          DTS:DTSID="{C1EA0BF7-BD8B-4181-833C-3F7FF5D2D812}"
+          DTS:EvalExpression="@[User::Number_Of_Iterations] &gt; 0"
+          DTS:ExecutableType="STOCK:FORLOOP"
+          DTS:LocaleID="-1"
+          DTS:MaxConcurrent="1"
+          DTS:ObjectName="FLC - Iterations">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:Executables>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract"
+              DTS:CreationName="Microsoft.Pipeline"
+              DTS:Description="Data Flow Task"
+              DTS:DTSID="{16020C26-2145-4021-91C3-770A0CCF2B31}"
+              DTS:ExecutableType="Microsoft.Pipeline"
+              DTS:LocaleID="8192"
+              DTS:ObjectName="DFT - Extract"
+              DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:PropertyExpression
+                DTS:Name="DefaultBufferMaxRows">@[User::BufferSize]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <pipeline
+                  autoAdjustBufferSize="true"
+                  defaultBufferMaxRows="100000"
+                  version="1">
+                  <components>
+                    <component
+                      refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination"
+                      componentClassID="Microsoft.ManagedComponentHost"
+                      contactInfo="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                      description="Loads data into an ADO.NET-compliant database that uses a database table or view. Load data into a new or existing table. For example, use an ADO.NET provider for ODBC to load data into an ODBC destination."
+                      name="ADO NET Destination"
+                      usesDispositions="true"
+                      version="2">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="The Destination database table name."
+                          expressionType="Notify"
+                          name="TableOrViewName"
+                          UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."Staging"</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specify the number of rows per batch. The default is 0 which uses the same size as SSIS internal buffer. "
+                          expressionType="Notify"
+                          name="BatchSize">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="The number of seconds before a command times out. A value of 0 indicates infinite time-out. "
+                          expressionType="Notify"
+                          name="CommandTimeout">30</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether to use the SqlBulkCopy interface to improve the performance of bulk insert operations. Only certain providers support this interface."
+                          expressionType="Notify"
+                          name="UseBulkInsertWhenPossible">true</property>
+                        <property
+                          dataType="System.String"
+                          name="UserComponentTypeName">Microsoft.ADONETDestination</property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Connections[IDbConnection]"
+                          connectionManagerID="Package.ConnectionManagers[localhost\peterdbinstance]"
+                          connectionManagerRefId="Package.ConnectionManagers[localhost\peterdbinstance]"
+                          description="Managed connection manager"
+                          name="IDbConnection" />
+                      </connections>
+                      <inputs>
+                        <input
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input]"
+                          errorRowDisposition="FailComponent"
+                          hasSideEffects="true"
+                          name="ADO NET Destination Input">
+                          <inputColumns>
+                            <inputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].Columns[Column 0]"
+                              cachedDataType="i8"
+                              cachedName="Column 0"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[Id]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 0]" />
+                            <inputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].Columns[Column 1]"
+                              cachedDataType="wstr"
+                              cachedLength="500"
+                              cachedName="Column 1"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn1]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 1]" />
+                            <inputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].Columns[Column 2]"
+                              cachedDataType="wstr"
+                              cachedLength="500"
+                              cachedName="Column 2"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn2]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 2]" />
+                            <inputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].Columns[Column 3]"
+                              cachedDataType="wstr"
+                              cachedLength="500"
+                              cachedName="Column 3"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn3]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 3]" />
+                            <inputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].Columns[Column 4]"
+                              cachedDataType="wstr"
+                              cachedLength="500"
+                              cachedName="Column 4"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn4]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 4]" />
+                          </inputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[Id]"
+                              dataType="i8"
+                              name="Id" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn1]"
+                              dataType="wstr"
+                              length="500"
+                              name="TextColumn1" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn2]"
+                              dataType="wstr"
+                              length="500"
+                              name="TextColumn2" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn3]"
+                              dataType="wstr"
+                              length="500"
+                              name="TextColumn3" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input].ExternalColumns[TextColumn4]"
+                              dataType="wstr"
+                              length="500"
+                              name="TextColumn4" />
+                          </externalMetadataColumns>
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Outputs[ADO NET Destination Error Output]"
+                          exclusionGroup="1"
+                          isErrorOut="true"
+                          name="ADO NET Destination Error Output"
+                          synchronousInputId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input]">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Outputs[ADO NET Destination Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Outputs[ADO NET Destination Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging"
+                      componentClassID="Microsoft.BDD"
+                      contactInfo="Balanced Data Distributor;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                      description="Evaluates and directs rows in a dataset to multiple destinations."
+                      name="BDD - Staging">
+                      <inputs>
+                        <input
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Inputs[Balanced Data Distributor Input]"
+                          description="Input to the Balanced Data      Distributor Transformation"
+                          name="Balanced Data Distributor Input">
+                          <externalMetadataColumns />
+                        </input>
+                      </inputs>
+                      <outputs>
+                        <output
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Outputs[Balanced Data Distributor Output 1]"
+                          deleteOutputOnPathDetached="true"
+                          exclusionGroup="1"
+                          name="Balanced Data Distributor Output 1"
+                          synchronousInputId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Inputs[Balanced Data Distributor Input]">
+                          <externalMetadataColumns />
+                        </output>
+                        <output
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Outputs[Balanced Data Distributor Output 2]"
+                          dangling="true"
+                          deleteOutputOnPathDetached="true"
+                          exclusionGroup="1"
+                          name="Balanced Data Distributor Output 2"
+                          synchronousInputId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Inputs[Balanced Data Distributor Input]">
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                    <component
+                      refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile"
+                      componentClassID="Microsoft.FlatFileSource"
+                      contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                      description="Flat File Source"
+                      localeId="8192"
+                      name="FF_SRC - Testfile"
+                      usesDispositions="true"
+                      version="1">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Specifies whether zero-length columns are treated as null."
+                          name="RetainNulls">false</property>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                          name="FileNameColumnName"></property>
+                      </properties>
+                      <connections>
+                        <connection
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Connections[FlatFileConnection]"
+                          connectionManagerID="Package.ConnectionManagers[FF_CM - Source]"
+                          connectionManagerRefId="Package.ConnectionManagers[FF_CM - Source]"
+                          name="FlatFileConnection" />
+                      </connections>
+                      <outputs>
+                        <output
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output]"
+                          name="Flat File Source Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 0]"
+                              dataType="i8"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 0]"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 0]"
+                              name="Column 0"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 1]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 1]"
+                              length="500"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 1]"
+                              name="Column 1"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 2]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 2]"
+                              length="500"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 2]"
+                              name="Column 2"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 3]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 3]"
+                              length="500"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 3]"
+                              name="Column 3"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 4]"
+                              dataType="wstr"
+                              errorOrTruncationOperation="Conversion"
+                              errorRowDisposition="FailComponent"
+                              externalMetadataColumnId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 4]"
+                              length="500"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].Columns[Column 4]"
+                              name="Column 4"
+                              truncationRowDisposition="FailComponent">
+                              <properties>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                                  name="FastParse">false</property>
+                                <property
+                                  dataType="System.Boolean"
+                                  description="Indicates whether the data is in binary format."
+                                  name="UseBinaryFormat">false</property>
+                              </properties>
+                            </outputColumn>
+                          </outputColumns>
+                          <externalMetadataColumns
+                            isUsed="True">
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 0]"
+                              dataType="i8"
+                              name="Column 0" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 1]"
+                              dataType="wstr"
+                              length="500"
+                              name="Column 1" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 2]"
+                              dataType="wstr"
+                              length="500"
+                              name="Column 2" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 3]"
+                              dataType="wstr"
+                              length="500"
+                              name="Column 3" />
+                            <externalMetadataColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output].ExternalColumns[Column 4]"
+                              dataType="wstr"
+                              length="500"
+                              name="Column 4" />
+                          </externalMetadataColumns>
+                        </output>
+                        <output
+                          refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output]"
+                          isErrorOut="true"
+                          name="Flat File Source Error Output">
+                          <outputColumns>
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              codePage="65001"
+                              dataType="text"
+                              description="Flat File Source Error Output Column"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                              name="Flat File Source Error Output Column" />
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              dataType="i4"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                              name="ErrorCode"
+                              specialFlags="1" />
+                            <outputColumn
+                              refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              dataType="i4"
+                              lineageId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                              name="ErrorColumn"
+                              specialFlags="2" />
+                          </outputColumns>
+                          <externalMetadataColumns />
+                        </output>
+                      </outputs>
+                    </component>
+                  </components>
+                  <paths>
+                    <path
+                      refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract.Paths[Balanced Data Distributor Output 1]"
+                      endId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination.Inputs[ADO NET Destination Input]"
+                      name="Balanced Data Distributor Output 1"
+                      startId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Outputs[Balanced Data Distributor Output 1]" />
+                    <path
+                      refId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract.Paths[Flat File Source Output]"
+                      endId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging.Inputs[Balanced Data Distributor Input]"
+                      name="Flat File Source Output"
+                      startId="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile.Outputs[Flat File Source Output]" />
+                  </paths>
+                </pipeline>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create IX_Staging"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{71A73F49-F4D0-4242-A377-ED6CAC5A7D70}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Create IX_Staging"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Create_IX_Staging" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create monitoring session"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:Disabled="True"
+              DTS:DTSID="{B97B6DD1-D1D9-497A-8491-542E7DA24CA0}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Create monitoring session"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:PropertyExpression
+                DTS:Name="Disable">!@[User::Monitoring_Enabled]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Create_Monitoring_Session" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop IX_Staging"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{8BFDBCCD-24E5-47B7-B246-BFAB7284AE89}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop IX_Staging"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Drop_IX_Staging" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop monitoring session"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:Disabled="True"
+              DTS:DTSID="{B6DCB62D-6461-4328-BACE-C50B7B91171C}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Drop monitoring session"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:PropertyExpression
+                DTS:Name="Disable">!@[User::Monitoring_Enabled]</DTS:PropertyExpression>
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Drop_Monitoring_Session" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Get session ID"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{9ABD96FF-98D6-4485-A0AD-7026D3E63B0F}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Get session ID"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Get_Session_ID"
+                  SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+                  <SQLTask:ResultBinding
+                    SQLTask:ResultName="0"
+                    SQLTask:DtsVariableName="User::Session_ID" />
+                </SQLTask:SqlTaskData>
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Load"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{24679333-05E2-46CE-B541-11C7890C4CBE}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Load"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Load" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+            <DTS:Executable
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Truncate in Loop"
+              DTS:CreationName="Microsoft.ExecuteSQLTask"
+              DTS:Description="Execute SQL Task"
+              DTS:DTSID="{CE628320-46B1-493D-94AF-7428E9E49053}"
+              DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+              DTS:LocaleID="-1"
+              DTS:ObjectName="SQL - Truncate in Loop"
+              DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+              DTS:ThreadHint="0">
+              <DTS:Variables />
+              <DTS:LoggingOptions
+                DTS:FilterKind="0" />
+              <DTS:ObjectData>
+                <SQLTask:SqlTaskData
+                  SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+                  SQLTask:SqlStmtSourceType="Variable"
+                  SQLTask:SqlStatementSource="User::SQL_Truncate" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              </DTS:ObjectData>
+            </DTS:Executable>
+          </DTS:Executables>
+          <DTS:PrecedenceConstraints>
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint]"
+              DTS:CreationName=""
+              DTS:DTSID="{3C58C7F9-FEBE-4DBA-AB75-D44EA072D77C}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Load"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop IX_Staging" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 1]"
+              DTS:CreationName=""
+              DTS:DTSID="{D69838D0-4604-4F0F-9D83-AC41A02AD659}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 1"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create IX_Staging" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 2]"
+              DTS:CreationName=""
+              DTS:DTSID="{95DD6F96-C80A-4F93-A85C-D39123BFC26A}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Get session ID"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 2"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop monitoring session" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 3]"
+              DTS:CreationName=""
+              DTS:DTSID="{A125376F-00A1-4999-B9F1-D0FFFB221CBE}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop monitoring session"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 3"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create monitoring session" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 4]"
+              DTS:CreationName=""
+              DTS:DTSID="{52712E59-0098-4E29-A010-FB3B2F8725F5}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create monitoring session"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 4"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 5]"
+              DTS:CreationName=""
+              DTS:DTSID="{EC92B040-9A37-4C8B-ADC8-8888AF7DA0D4}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create IX_Staging"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 5"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Load" />
+            <DTS:PrecedenceConstraint
+              DTS:refId="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 6]"
+              DTS:CreationName=""
+              DTS:DTSID="{F04C5EE4-42B7-4B64-9171-1F04C90A7711}"
+              DTS:From="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop IX_Staging"
+              DTS:LogicalAnd="True"
+              DTS:ObjectName="Constraint 6"
+              DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Truncate in Loop" />
+          </DTS:PrecedenceConstraints>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\FELC - Iterate buffersizes\SQL - Get Iterations"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{B0740C97-2B5D-4465-B0F5-C7506B5B36BC}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Get Iterations"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{A6B29436-B5CD-4A0D-8BCA-9523EAEB5ED0}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Get_Iterations"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::Number_Of_Iterations" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\FELC - Iterate buffersizes.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{2223B354-4F45-4C90-8B76-E1F02EC91263}"
+          DTS:From="Package\FELC - Iterate buffersizes\SQL - Get Iterations"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\FELC - Iterate buffersizes\FLC - Iterations" />
+      </DTS:PrecedenceConstraints>
+      <DTS:ForEachVariableMappings>
+        <DTS:ForEachVariableMapping
+          DTS:CreationName=""
+          DTS:DTSID="{1554DB69-A2F1-4E1B-AD4E-27544EABF34E}"
+          DTS:ObjectName="{1554DB69-A2F1-4E1B-AD4E-27544EABF34E}"
+          DTS:ValueIndex="0"
+          DTS:VariableName="User::BufferSize" />
+      </DTS:ForEachVariableMappings>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SEQ - Initialize"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{75133816-5CAA-4570-81A7-65F5FF66CF3D}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SEQ - Initialize">
+      <DTS:Variables />
+      <DTS:LoggingOptions
+        DTS:FilterKind="0" />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Initialize\SQL - Get Buffer sizes"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{BD8575A5-FB2E-43F4-855D-3F71A0C7E2B7}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Get Buffer sizes"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="0">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{A6B29436-B5CD-4A0D-8BCA-9523EAEB5ED0}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Get_BufferSizes"
+              SQLTask:ResultType="ResultSetType_Rowset" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::BufferSizes" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Initialize\SQL - Get monitoring bit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{5D1C42FC-9633-4C8F-A37C-2E3C46B776AD}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Get monitoring bit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="1">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{A6B29436-B5CD-4A0D-8BCA-9523EAEB5ED0}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Get_Monitoring_Bit"
+              SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ResultBinding
+                SQLTask:ResultName="0"
+                SQLTask:DtsVariableName="User::Monitoring_Enabled" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Initialize\SQL - Init Drop IX_Staging"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{848DE37F-6104-4C6B-A615-F2BEE83E400D}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Init Drop IX_Staging"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="2">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Drop_IX_Staging" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Initialize\SQL - Truncate Init"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{3BF5C76F-B615-450E-AB09-2C6DB242743A}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Truncate Init"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="3">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Truncate" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\SEQ - Initialize\SQL - Truncate SSYSLOG"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{09D758E3-F81B-49AC-BFF6-BFA25FBC7B2D}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Truncate SSYSLOG"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+          DTS:ThreadHint="4">
+          <DTS:Variables />
+          <DTS:LoggingOptions
+            DTS:FilterKind="0" />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{D237012B-8DD6-4362-93B8-6FB62F6A1F89}"
+              SQLTask:SqlStmtSourceType="Variable"
+              SQLTask:SqlStatementSource="User::SQL_Truncate_SSYSLOG" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{B34EFE68-F672-4ACE-92CA-20C01BCFD30D}"
+      DTS:From="Package\SEQ - Initialize"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\FELC - Iterate buffersizes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{2571C193-575C-4816-8044-7A0F8432BD7C}"
+      DTS:From="Package\FELC - Iterate buffersizes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\DFT - Export Performance" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="204,42.6666666666667"
+          Id="Package\DFT - Export Performance"
+          TopLeft="511.5,1342.16666666667" />
+        <NodeLayout
+          Size="142.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract"
+          TopLeft="51.5,313.5" />
+        <NodeLayout
+          Size="196.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create IX_Staging"
+          TopLeft="24.5000000000001,416.166666666666" />
+        <NodeLayout
+          Size="234.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Create monitoring session"
+          TopLeft="5.50000000000003,210.833333333333" />
+        <NodeLayout
+          Size="188,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop IX_Staging"
+          TopLeft="28.8333333333334,621.5" />
+        <NodeLayout
+          Size="225.333333333334,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Drop monitoring session"
+          TopLeft="10.1666666666667,108.166666666666" />
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Get session ID"
+          TopLeft="32.8333333333333,5.49999999999993" />
+        <NodeLayout
+          Size="133.333333333334,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Load"
+          TopLeft="56.1666666666667,518.833333333333" />
+        <NodeLayout
+          Size="190.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\SQL - Truncate in Loop"
+          TopLeft="27.5000000000001,724.166666666667" />
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint]"
+          TopLeft="122.833333333333,561.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 1]"
+          TopLeft="122.833333333333,356.166666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 2]"
+          TopLeft="122.833333333333,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 3]"
+          TopLeft="122.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999998"
+              Start="0,0"
+              End="0,52.4999999999998">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999998" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 4]"
+          TopLeft="122.833333333333,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 5]"
+          TopLeft="122.833333333333,458.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations.PrecedenceConstraints[Constraint 6]"
+          TopLeft="122.833333333333,664.166666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="245.333333333334,822"
+          Size="245.333333333334,864.666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations"
+          TopLeft="5.50000000000013,108.166666666666" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\SQL - Get Iterations"
+          TopLeft="40.8333333333334,5.49999999999993" />
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes.PrecedenceConstraints[Constraint]"
+          TopLeft="128.166666666667,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="256.666666666667,1028"
+          Size="256.666666666667,1070.66666666667"
+          Id="Package\FELC - Iterate buffersizes"
+          TopLeft="485.166666666667,211.5" />
+        <NodeLayout
+          Size="185.333333333334,42.6666666666667"
+          Id="Package\SEQ - Initialize\SQL - Get Buffer sizes"
+          TopLeft="5.49999999999996,5.50000000000004" />
+        <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\SEQ - Initialize\SQL - Get monitoring bit"
+          TopLeft="251.833333333333,5.50000000000004" />
+        <NodeLayout
+          Size="205.333333333334,42.6666666666667"
+          Id="Package\SEQ - Initialize\SQL - Init Drop IX_Staging"
+          TopLeft="507.5,5.50000000000004" />
+        <NodeLayout
+          Size="169.333333333334,42.6666666666667"
+          Id="Package\SEQ - Initialize\SQL - Truncate Init"
+          TopLeft="773.5,5.49999999999993" />
+        <NodeLayout
+          Size="206.666666666667,42.6666666666667"
+          Id="Package\SEQ - Initialize\SQL - Truncate SSYSLOG"
+          TopLeft="1003.83333333333,5.49999999999993" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="1216,103.333333333334"
+          Size="1216,146"
+          Id="Package\SEQ - Initialize"
+          TopLeft="5.5,5.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="613.5,151.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="613.5,1282.16666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999998"
+              Start="0,0"
+              End="0,52.4999999999998">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999998" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT - Export Performance">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="170.666666666667,42.6666666666667"
+          Id="Package\DFT - Export Performance\FFD - Performance"
+          TopLeft="660.833313638966,322.499990388751" />
+        <NodeLayout
+          Size="245.333333333334,42.6666666666667"
+          Id="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance"
+          TopLeft="618.499981567264,185.999994456768" />
+        <EdgeLayout
+          Id="Package\DFT - Export Performance.Paths[OLE DB Source Output]"
+          TopLeft="743.666647603115,228.666661123435">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,93.8333292653166"
+              Start="0,0"
+              End="0,86.3333292653166">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,86.3333292653166" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT - Export Performance\SQL SRC - SSYSLog Performance">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\FF_SRC - Testfile"
+          TopLeft="500.166666666667,5.49999999999993" />
+        <NodeLayout
+          Size="687.333333333334,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\BDD - Staging"
+          TopLeft="351.333340374132,108.166666666667" />
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract.Paths[Flat File Source Output]"
+          TopLeft="582.833333333334,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="112.166673707464,60.0000000000004"
+              Start="0,0"
+              End="112.166673707464,52.5000000000004">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0000000000002" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.0000000000002"
+                    Point2="0,30.0000000000002"
+                    Point3="4,30.0000000000002" />
+                  <mssgle:LineSegment
+                    End="108.166673707464,30.0000000000002" />
+                  <mssgle:CubicBezierSegment
+                    Point1="108.166673707464,30.0000000000002"
+                    Point2="112.166673707464,30.0000000000002"
+                    Point3="112.166673707464,34.0000000000002" />
+                  <mssgle:LineSegment
+                    End="112.166673707464,52.5000000000004" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="182.666666666667,42.6666666666667"
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination"
+          TopLeft="537.499975971878,280.52631270935" />
+        <EdgeLayout
+          Id="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract.Paths[Balanced Data Distributor Output 1]"
+          TopLeft="695.000007040799,150.833333333334">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-66.166697735587,129.692979376016"
+              Start="0,0"
+              End="-66.166697735587,122.192979376016">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.8464896880082" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,60.8464896880082"
+                    Point2="0,64.8464896880082"
+                    Point3="-4,64.8464896880082" />
+                  <mssgle:LineSegment
+                    End="-62.166697735587,64.8464896880082" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-62.166697735587,64.8464896880082"
+                    Point2="-66.166697735587,64.8464896880082"
+                    Point3="-66.166697735587,68.8464896880082" />
+                  <mssgle:LineSegment
+                    End="-66.166697735587,122.192979376016" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-110.783915274044,69.8464896880082,155.4011328125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FELC - Iterate buffersizes\FLC - Iterations\DFT - Extract\ADO NET Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
