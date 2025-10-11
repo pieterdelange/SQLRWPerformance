@@ -42,7 +42,7 @@ Get-ChildItem $ETLProjectfolderLocation -Filter '*.dtsx' | % {
 }
 
 #Loop through all database publish files and set correct connectionstring
-$PublishConnectionString = "Data Source=$($ServerName);Integrated Security=True;Persist Security Info=False;Pooling=False;Multiple Active Result Sets=False;Connect Timeout=60;Encrypt=False;Trust Server Certificate=False;Command Timeout=0"
+$PublishConnectionString = "Data Source=$($ServerName);Integrated Security=True;Persist Security Info=False;Pooling=False;Multiple Active Result Sets=False;Connect Timeout=60;Encrypt=True;Trust Server Certificate=True;Command Timeout=0"
 Get-ChildItem $PSScriptRoot -Recurse -Filter '*.publish.xml' | % {
     $PublishFile = $_.FullName
     Write-Host "Publish file to update: $($PublishFile)."

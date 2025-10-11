@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="2/2/2024 3:00:15 PM"
@@ -8,12 +8,12 @@
   DTS:DTSID="{F61737DC-F46E-4694-B3F0-C174B707C044}"
   DTS:EnableConfig="True"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
   DTS:LocaleID="8192"
   DTS:ObjectName="ExtractToStaging8Flows"
   DTS:PackageType="5"
-  DTS:VersionBuild="119"
-  DTS:VersionGUID="{BF40E388-55A5-4436-BC7B-2FA369A20017}">
+  DTS:VersionBuild="120"
+  DTS:VersionGUID="{2E3B9929-4059-47B6-B707-EA2ADF618BE0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -28,7 +28,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\TESTPETER;Initial Catalog=Configuration;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{89FE774B-7EFA-4A15-BFEF-5212AE2031D5}Localhost\TestPeter.Configuration;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=L1_GP;Initial Catalog=Configuration;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-ExtractToStaging8Flows-{89FE774B-7EFA-4A15-BFEF-5212AE2031D5}CM - Configuration;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -42,7 +42,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\TESTPETER;Initial Catalog=RWPerformanceDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Extract-{A650E827-833F-4515-94AF-8A6F12DD2C6E}localhost\TESTPETER.RWPerformanceDBSingleFile;" />
+          DTS:ConnectionString="Data Source=L1_GP;Initial Catalog=RWPerformanceDB;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-ExtractToStaging8Flows-{A650E827-833F-4515-94AF-8A6F12DD2C6E}CM - Database;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -309,7 +309,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="ServerName">
       <DTS:VariableValue
-        DTS:DataType="8">localhost\TESTPETER</DTS:VariableValue>
+        DTS:DataType="8">L1_GP</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -690,7 +690,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -2738,7 +2738,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Get Buffer sizes"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="0">
+          DTS:ThreadHint="4">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -2761,7 +2761,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Get monitoring bit"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="1">
+          DTS:ThreadHint="3">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -2784,7 +2784,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Init Drop IX_Staging"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="2">
+          DTS:ThreadHint="0">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
@@ -2802,7 +2802,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Truncate Init"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="3">
+          DTS:ThreadHint="1">
           <DTS:Variables />
           <DTS:LoggingOptions
             DTS:FilterKind="0" />
@@ -2822,7 +2822,7 @@
           DTS:LocaleID="-1"
           DTS:ObjectName="SQL - Truncate SSYSLOG"
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-          DTS:ThreadHint="4">
+          DTS:ThreadHint="2">
           <DTS:Variables />
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
