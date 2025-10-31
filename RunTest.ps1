@@ -92,7 +92,7 @@ $DatabaseNames | % {
 
 #Deploy configuration database
 Write-Host "Deploying configuration database"
-& $($SQLPackageLocation) /action:publish /d:True /SourceFile:"$($ConfigurationDatabaseDacPacLocation)" /Profile:"$($ConfigurationDatabasePublishXMLLocation)"
+& $($SQLPackageLocation) /action:publish /Diagnostics:True /SourceFile:"$($ConfigurationDatabaseDacPacLocation)" /Profile:"$($ConfigurationDatabasePublishXMLLocation)"
 
 #Read the scenarios
 $ScenariosResult = Invoke-Sqlcmd -Query "
