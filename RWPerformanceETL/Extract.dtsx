@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="2/2/2024 3:00:15 PM"
@@ -8,12 +8,12 @@
   DTS:DTSID="{AFF9E71F-9F8A-4C5D-BB7A-882328B1E460}"
   DTS:EnableConfig="True"
   DTS:ExecutableType="Microsoft.Package"
-  DTS:LastModifiedProductVersion="16.0.5397.1"
+  DTS:LastModifiedProductVersion="16.0.5685.2"
   DTS:LocaleID="8192"
   DTS:ObjectName="Extract"
   DTS:PackageType="5"
-  DTS:VersionBuild="68"
-  DTS:VersionGUID="{C21CB0BB-CE93-4B84-A72C-39A97AE3E8C6}">
+  DTS:VersionBuild="70"
+  DTS:VersionGUID="{0C96BD58-EC50-4572-8851-FE92B8D15C22}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -28,7 +28,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\TESTPETER;Initial Catalog=Configuration;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{3C98EA3A-A8DE-4FFB-B622-7F0972CCED16}Localhost\TestPeter.Configuration;Auto Translate=False;" />
+          DTS:ConnectionString="Data Source=L1_GP;Initial Catalog=Configuration;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{3C98EA3A-A8DE-4FFB-B622-7F0972CCED16}CM - Configuration;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -42,7 +42,7 @@
         <DTS:ConnectionManager
           DTS:ConnectRetryCount="1"
           DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=localhost\TESTPETER;Initial Catalog=RWPerformanceDB;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Extract-{4063FE28-F5AE-4074-81B0-B586AA7CAD1D}localhost\TESTPETER.RWPerformanceDBSingleFile;" />
+          DTS:ConnectionString="Data Source=L1_GP;Initial Catalog=RWPerformanceDB;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Extract-{4063FE28-F5AE-4074-81B0-B586AA7CAD1D}CM - Database;" />
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
@@ -287,7 +287,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="ServerName">
       <DTS:VariableValue
-        DTS:DataType="8">localhost\TESTPETER</DTS:VariableValue>
+        DTS:DataType="8">L1_GP</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -575,7 +575,7 @@
                   dataType="System.String"
                   description="The SQL command to be executed."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."

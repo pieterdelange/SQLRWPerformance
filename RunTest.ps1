@@ -77,13 +77,13 @@ $SSISLocation = Join-Path -Path $PSScriptRoot -ChildPath "RWPerformanceETL"
 
 $PerformanceLogLocation = Join-Path -Path $TestFileLocation -ChildPath 'Performance.csv'
 
-Write-Verbose "DatabaseNames: $($DatabaseNames)"
-Write-Verbose "SQLInstance: $($SQLInstance)"
-Write-Verbose "ConfigurationDatabaseName: $($ConfigurationDatabaseName)"
-Write-Verbose "ConfigurationDatabaseRepoLocation: $($ConfigurationDatabaseRepoLocation)"
-Write-Verbose "ConfigurationDatabaseBuildLocation: $($ConfigurationDatabaseBuildLocation)"
-Write-Verbose "ConfigurationDatabaseDacPacLocation: $($ConfigurationDatabaseDacPacLocation)"
-Write-Verbose "ConfigurationDatabasePublishXMLLocation: $($ConfigurationDatabasePublishXMLLocation)"
+Write-Host "DatabaseNames: $($DatabaseNames)"
+Write-Host "SQLInstance: $($SQLInstance)"
+Write-Host "ConfigurationDatabaseName: $($ConfigurationDatabaseName)"
+Write-Host "ConfigurationDatabaseRepoLocation: $($ConfigurationDatabaseRepoLocation)"
+Write-Host "ConfigurationDatabaseBuildLocation: $($ConfigurationDatabaseBuildLocation)"
+Write-Host "ConfigurationDatabaseDacPacLocation: $($ConfigurationDatabaseDacPacLocation)"
+Write-Host "ConfigurationDatabasePublishXMLLocation: $($ConfigurationDatabasePublishXMLLocation)"
 
 #Loop through databases and clean up if exist
 $DatabaseNames | % {
@@ -92,7 +92,7 @@ $DatabaseNames | % {
 
 #Deploy configuration database
 Write-Host "Deploying configuration database"
-& $($SQLPackageLocation) /action:publish /SourceFile:"$($ConfigurationDatabaseDacPacLocation)" /Profile:"$($ConfigurationDatabasePublishXMLLocation)"
+& $($SQLPackageLocation) /action:publish /Diagnostics:True /SourceFile:"$($ConfigurationDatabaseDacPacLocation)" /Profile:"$($ConfigurationDatabasePublishXMLLocation)"
 
 #Read the scenarios
 $ScenariosResult = Invoke-Sqlcmd -Query "
@@ -100,7 +100,6 @@ SELECT  S.[Id]
       , S.[SSISPackage]
       , S.[DatabaseProject]
   FROM [Configuration].[dbo].[Scenarios] S
-  WHERE S.[Id] > 11
 " -ServerInstance $SQLInstanceName -Database $ConfigurationDatabaseName
 
 #Run the scenarios
